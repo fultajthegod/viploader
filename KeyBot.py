@@ -34,13 +34,13 @@ if not TOKEN:
 if not MONGODB_URI:
     raise ValueError("MONGODB_URI ENVIRONMENT VARIABLE IS NOT SET")
 
-ADMIN_ID = 6795305850
-UPI_ID = "r2fsunilyt@fam"
-UPI_NAME = "R2FSUNILYT"
-OWNER_USERNAME = "R2FSUNILYT"
-STORE_TITLE = "R2F STORE"
-CHANNEL_LINK = "https://t.me/+YBATwAPAGSBjNjg1"
-PROOF_CHANNEL = os.environ.get("PROOF_CHANNEL", "@VoltageLoader").strip()
+ADMIN_ID = 1460785447
+UPI_ID = "mdfultajalam@fam"
+UPI_NAME = "FULTAJ"
+OWNER_USERNAME = "FULTAJ"
+STORE_TITLE = "VIP LOADER"
+CHANNEL_LINK = "https://t.me/viploader"
+PROOF_CHANNEL = os.environ.get("PROOF_CHANNEL", "@VipLoader").strip()
 
 QR_EXPIRE_SECONDS = 600
 
@@ -111,23 +111,11 @@ DEFAULT_RECEIPT_TEMPLATES = {
 }
 
 DEFAULT_ANDROID_PLANS = [
-    {"id": "android_5h", "duration": "5 Hour", "amount": 25, "fkey": "dur_5h"},
-    {"id": "android_1d", "duration": "1 Day", "amount": 100, "fkey": "dur_1d"},
-    {"id": "android_2d", "duration": "2 Day", "amount": 180, "fkey": "dur_2d"},
-    {"id": "android_7d", "duration": "7 Day", "amount": 399, "fkey": "dur_7d"},
-    {"id": "android_30d", "duration": "30 Day", "amount": 799, "fkey": "dur_30d"},
-]
-
-DEFAULT_WIN_IOS_PLANS = [
-    {"id": "win_ios_1d", "duration": "1 Day", "amount": 150, "fkey": "dur_1d"},
-    {"id": "win_ios_7d", "duration": "7 Day", "amount": 800, "fkey": "dur_7d"},
-    {"id": "win_ios_30d", "duration": "30 Day", "amount": 1500, "fkey": "dur_30d"},
-]
-
-DEFAULT_AURIX_IOS_PLANS = [
-    {"id": "aurix_ios_1d", "duration": "1 Day", "amount": 250, "fkey": "dur_1d"},
-    {"id": "aurix_ios_7d", "duration": "7 Day", "amount": 800, "fkey": "dur_7d"},
-    {"id": "aurix_ios_30d", "duration": "30 Day", "amount": 1500, "fkey": "dur_30d"},
+    {"id": "android_5h", "duration": "5 Hour", "amount": 10, "fkey": "dur_5h"},
+    {"id": "android_1d", "duration": "1 Day", "amount": 30, "fkey": "dur_1d"},
+    {"id": "android_2d", "duration": "2 Day", "amount": 50, "fkey": "dur_2d"},
+    {"id": "android_7d", "duration": "7 Day", "amount": 150, "fkey": "dur_7d"},
+    {"id": "android_30d", "duration": "30 Day", "amount": 200, "fkey": "dur_30d"},
 ]
 
 def _format_inr_exact(amount):
@@ -196,17 +184,11 @@ DEFAULT_FEATURES = {
     "gen_key": {"label": "Generate Key", "emoji": "", "custom_emoji_id": None, "token_map": []},
 
     "android": {"label": "Android", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "ios": {"label": "Ios", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "win_ios": {"label": "Win Ios", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "aurix_ios": {"label": "Aurix Ios", "emoji": "", "custom_emoji_id": None, "token_map": []},
 
     "plan_btn_android": {"label": "{duration} - ₹{amount} ({stock})", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "plan_btn_ios": {"label": "{loader} • {duration} - ₹{amount} ({stock})", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "ios_loader_btn": {"label": "{loader} ({stock})", "emoji": "", "custom_emoji_id": None, "token_map": []},
     "stock_label": {"label": "Stock: {count}", "emoji": "", "custom_emoji_id": None, "token_map": []},
     "out_of_stock_label": {"label": "Out Of Stock", "emoji": "", "custom_emoji_id": None, "token_map": []},
     "plan_title_android": {"label": "{android} - {purchase}", "emoji": "", "custom_emoji_id": None, "token_map": []},
-    "plan_title_ios": {"label": "{ios} - {purchase}", "emoji": "", "custom_emoji_id": None, "token_map": []},
 
     "dur_5h": {"label": "5 Hour", "emoji": "", "custom_emoji_id": None, "token_map": []},
     "dur_1d": {"label": "1 Day", "emoji": "", "custom_emoji_id": None, "token_map": []},
@@ -272,12 +254,9 @@ DEFAULT_FEATURES = {
 FEATURE_EDITOR_HIDE_KEYS = {
     "main_menu",
     "plan_btn_android",
-    "plan_btn_ios",
-    "ios_loader_btn",
     "stock_label",
     "out_of_stock_label",
     "plan_title_android",
-    "plan_title_ios",
 }
 
 FEATURE_CATEGORIES = {
@@ -313,9 +292,6 @@ FEATURE_CATEGORIES = {
     "del_all": "Admin",
     "del_platform": "Admin",
     "android": "Store",
-    "ios": "Store",
-    "win_ios": "Store",
-    "aurix_ios": "Store",
     "dur_5h": "Plan",
     "dur_1d": "Plan",
     "dur_2d": "Plan",
@@ -330,8 +306,6 @@ FEATURE_EDITOR_GRID_KEYS = [
     "setup", "live_stock",
     "support", "contact_owner",
     "order_cancel", "receipt_card",
-    "android", "ios",
-    "win_ios", "aurix_ios",
     "dur_5h", "dur_1d",
     "dur_2d", "dur_7d",
     "dur_30d", "gen_key",
@@ -349,13 +323,12 @@ FEATURE_EDITOR_GRID_KEYS = [
 RELATED_FEATURE_GROUPS = {
     "welcome_msg": ["purchase_header", "main_menu", "back"],
     "back": ["welcome_msg", "main_menu", "purchase", "super_admin"],
-    "purchase": ["purchase_header", "order_cancel", "receipt_card", "android", "ios", "win_ios", "aurix_ios", "dur_5h", "dur_1d", "dur_2d", "dur_7d", "dur_30d"],
-    "purchase_header": ["purchase", "order_cancel", "receipt_card", "android", "ios", "win_ios", "aurix_ios"],
+    "purchase": ["purchase_header", "order_cancel", "receipt_card", "android", "dur_5h", "dur_1d", "dur_2d", "dur_7d", "dur_30d"],
+    "purchase_header": ["purchase", "order_cancel", "receipt_card", "android"],
     "order_cancel": ["purchase", "qr", "edit_qr_text"],
-    "receipt_card": ["purchase", "android", "ios", "my_keys"],
-    "live_stock": ["android", "ios", "win_ios", "aurix_ios", "dur_5h", "dur_1d", "dur_2d", "dur_7d", "dur_30d"],
+    "receipt_card": ["purchase", "android", "my_keys"],
+    "live_stock": ["android", "dur_5h", "dur_1d", "dur_2d", "dur_7d", "dur_30d"],
     "android": ["dur_5h", "dur_1d", "dur_2d", "dur_7d", "dur_30d"],
-    "ios": ["win_ios", "aurix_ios", "dur_1d", "dur_7d", "dur_30d"],
     "super_admin": ["qr", "manager", "feature_editor", "plan_editor", "broadcast"],
     "qr": ["custom_qr", "edit_qr_text", "reset_qr", "order_cancel"],
     "manager": ["upload_link", "add_key", "delete_key", "stock_mgr", "add_single", "add_bulk", "del_single", "del_all", "del_platform"],
@@ -367,11 +340,6 @@ DURATION_FEATURE_KEYS = {
     "2 Day": "dur_2d",
     "7 Day": "dur_7d",
     "30 Day": "dur_30d",
-}
-
-IOS_LOADER_FEATURE_KEYS = {
-    "win_ios": "win_ios",
-    "aurix_ios": "aurix_ios",
 }
 
 bot = telebot.TeleBot(TOKEN, threaded=True, num_threads=8)
@@ -491,8 +459,6 @@ def reset_receipt_templates():
 def get_default_plans_map():
     return {
         "android": [p.copy() for p in DEFAULT_ANDROID_PLANS],
-        "win_ios": [p.copy() for p in DEFAULT_WIN_IOS_PLANS],
-        "aurix_ios": [p.copy() for p in DEFAULT_AURIX_IOS_PLANS],
     }
 
 def get_all_plans():
@@ -500,7 +466,7 @@ def get_all_plans():
     try:
         doc = settings_collection.find_one({"_id": "custom_plans"})
         if doc and isinstance(doc.get("plans"), dict):
-            for group_key in ["android", "win_ios", "aurix_ios"]:
+            for group_key in ["android"]:
                 custom_list = doc["plans"].get(group_key)
                 if isinstance(custom_list, list) and custom_list:
                     default_by_id = {item["id"]: item for item in plans_map[group_key]}
@@ -552,24 +518,8 @@ def reset_all_plans():
 def get_android_plans_tuples():
     return [(f"{p['duration']} - ₹{p['amount']}", p["duration"], p["amount"]) for p in get_all_plans()["android"]]
 
-def get_ios_loader_plans_map():
-    pm = get_all_plans()
-    return {
-        "win_ios": ("Win Ios", [(f"{p['duration']} - ₹{p['amount']}", p["duration"], p["amount"]) for p in pm["win_ios"]]),
-        "aurix_ios": ("Aurix Ios", [(f"{p['duration']} - ₹{p['amount']}", p["duration"], p["amount"]) for p in pm["aurix_ios"]]),
-    }
-
 def get_android_durations():
     return [p["duration"] for p in get_all_plans()["android"]]
-
-def get_ios_durations():
-    pm = get_all_plans()
-    seen = []
-    for g in ["win_ios", "aurix_ios"]:
-        for p in pm[g]:
-            if p["duration"] not in seen:
-                seen.append(p["duration"])
-    return seen or ["1 Day", "7 Day", "30 Day"]
 
 # ============================================================
 # STOCK KEY CLAIM HELPER
@@ -872,13 +822,6 @@ def dur_feat(duration_str):
         cfg["custom_emoji_id"] = feat_custom_id(fkey)
         return cfg
     return {"label": duration_str, "emoji": "", "custom_emoji_id": None, "token_map": []}
-
-def ios_loader_feat(loader_key):
-    fkey = IOS_LOADER_FEATURE_KEYS.get(loader_key, "ios")
-    cfg = feat_cfg(fkey)
-    cfg["emoji"] = feat_emoji(fkey)
-    cfg["custom_emoji_id"] = feat_custom_id(fkey)
-    return cfg
 
 def is_order_cancel_text(text):
     cleaned = (text or "").strip().lower()
@@ -1371,7 +1314,6 @@ def get_admin_proof_inline_keyboard(user_id, username=None):
     return markup
 
 def _encode_plan_payload(platform_str, duration_str, amount=None):
-    plat = "ios" if "ios" in str(platform_str or "").lower() else "android"
     d_low = (duration_str or "1d").strip().lower()
     dur_code_map = {
         "5 hour": "5h", "5h": "5h",
@@ -1381,17 +1323,14 @@ def _encode_plan_payload(platform_str, duration_str, amount=None):
         "30 day": "30d", "30d": "30d",
     }
     dur_code = dur_code_map.get(d_low) or re.sub(r"[^a-z0-9]+", "", d_low) or "1d"
-    return f"buy_{plat}_{dur_code}"[:64]
+    return f"buy_android_{dur_code}"[:64]
+
 
 def _decode_plan_payload(payload_str):
     p = (payload_str or "").strip().lower()
-    if not p.startswith("buy_"):
+    if not p.startswith("buy_android_"):
         return None
-    parts = p.split("_")
-    if len(parts) < 3:
-        return None
-    plat = "ios" if parts[1] == "ios" else "android"
-    dur_raw = "_".join(parts[2:])
+    dur_raw = p[len("buy_android_"):]
     dur_map = {
         "5h": "5 Hour", "5_hour": "5 Hour",
         "1d": "1 Day", "1_day": "1 Day",
@@ -1401,29 +1340,16 @@ def _decode_plan_payload(payload_str):
     }
     duration = dur_map.get(dur_raw)
     if not duration:
-        all_plans = get_all_plans()
-        groups = ["win_ios", "aurix_ios"] if plat == "ios" else ["android"]
-        for gk in groups:
-            for item in all_plans.get(gk, []):
-                slug = re.sub(r"[^a-z0-9]+", "", item["duration"].lower())
-                if slug == dur_raw.replace("_", ""):
-                    duration = item["duration"]
-                    break
-            if duration:
+        for item in get_all_plans().get("android", []):
+            slug = re.sub(r"[^a-z0-9]+", "", item["duration"].lower())
+            if slug == dur_raw.replace("_", ""):
+                duration = item["duration"]
                 break
     if not duration:
         return None
+    match = next((x["amount"] for x in get_all_plans()["android"] if x["duration"] == duration), None)
+    return {"platform": "android", "duration": duration, "amount": int(match) if match is not None else None}
 
-    pm = get_all_plans()
-    groups = ["win_ios", "aurix_ios"] if plat == "ios" else ["android"]
-    db_amount = None
-    for gk in groups:
-        match = next((x["amount"] for x in pm.get(gk, []) if x["duration"] == duration), None)
-        if match is not None:
-            db_amount = int(match)
-            break
-
-    return {"platform": plat, "duration": duration, "amount": db_amount}
 
 def get_channel_proof_inline_keyboard(platform_str="android", duration_str="", amount=None):
     cfg = get_receipt_templates()["channel"]
@@ -1459,7 +1385,7 @@ def get_how_to_buy_text():
     return (
         f"{feat_text('how_to_buy')}\n\n"
         f"1. Tap {feat_label('purchase')}\n"
-        f"2. Select Android or iOS\n"
+        f"2. Select Android\n"
         f"3. Choose plan & scan QR (valid 10 min)\n"
         f"4. Auto-verified → Key delivered here\n\n"
         f"{feat_text('contact_owner')} @{OWNER_USERNAME}\n"
@@ -1570,7 +1496,7 @@ def render_receipt_target_caption(
 def collect_receipt_emoji_bindings(duration=""):
     bindings = []
     seen = set()
-    for fk in ["receipt_card", "purchase", "android", "ios", "win_ios", "aurix_ios", DURATION_FEATURE_KEYS.get(duration, "")]:
+    for fk in ["receipt_card", "purchase", "android", DURATION_FEATURE_KEYS.get(duration, "")]:
         if not fk:
             continue
         cfg = feat_cfg(fk)
@@ -2569,22 +2495,15 @@ def get_main_menu_keyboard(user_id=None):
     return markup
 
 def get_purchase_platform_keyboard():
-    markup = types.InlineKeyboardMarkup(row_width=2)
-    markup.row(
-        build_inline_button(feat_plain_button_text("android"), callback_data="shop_android", feat_key="android"),
-        build_inline_button(feat_plain_button_text("ios"), callback_data="shop_ios", feat_key="ios"),
-    )
+    markup = types.InlineKeyboardMarkup(row_width=1)
+    markup.add(build_inline_button(feat_plain_button_text("android"), callback_data="shop_android", feat_key="android"))
     markup.add(build_inline_button(feat_plain_button_text("back"), callback_data="ui_back_home", feat_key="back"))
     return markup
 
 def get_setup_platform_keyboard():
     android_url = get_setup_link("android") or CHANNEL_LINK
-    ios_url = get_setup_link("ios") or CHANNEL_LINK
-    markup = types.InlineKeyboardMarkup(row_width=2)
-    markup.row(
-        build_inline_button(feat_plain_button_text("android"), url=android_url, feat_key="android"),
-        build_inline_button(feat_plain_button_text("ios"), url=ios_url, feat_key="ios"),
-    )
+    markup = types.InlineKeyboardMarkup(row_width=1)
+    markup.add(build_inline_button(feat_plain_button_text("android"), url=android_url, feat_key="android"))
     markup.add(build_inline_button(feat_plain_button_text("back"), callback_data="ui_back_home", feat_key="back"))
     return markup
 
@@ -2600,7 +2519,7 @@ def get_unified_loader_manager_keyboard():
 
 def get_manager_platform_keyboard():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    add_line_by_line_rows(markup, ["android", "ios", "back"], pad_width=12)
+    add_line_by_line_rows(markup, ["android", "back"], pad_width=12)
     return markup
 
 def get_qr_manager_reply_keyboard():
@@ -2757,27 +2676,6 @@ def send_android_plans_inline(chat_id, anchor_msg_id=None):
     title_txt = format_feature_template("plan_title_android", android=feat_text("android"), purchase=feat_text("purchase"))
     replace_ui_message(chat_id, title_txt, emoji_bindings=extra_bindings, reply_markup=markup, parse_mode="Markdown")
 
-def send_ios_loaders_inline(chat_id, anchor_msg_id=None):
-    markup = types.InlineKeyboardMarkup(row_width=1)
-    extra_bindings = []
-    ios_map = get_ios_loader_plans_map()
-    for loader_key, (loader_name, plans) in ios_map.items():
-        lf = ios_loader_feat(loader_key)
-        if lf.get("emoji") and lf.get("custom_emoji_id"):
-            extra_bindings.append((lf["emoji"], lf["custom_emoji_id"]))
-        for _, dur, _ in plans:
-            for emo, ceid in build_duration_emoji_bindings(dur):
-                if (emo, ceid) not in extra_bindings:
-                    extra_bindings.append((emo, ceid))
-        total_stock = sum(keys_collection.count_documents({"platform": "ios", "duration": dur, "status": "unused"}) for _, dur, _ in plans)
-        stock_tag = format_feature_template("stock_label", count=total_stock) if total_stock > 0 else feat_label("out_of_stock_label")
-        l_lbl = feat_label(loader_key) or loader_name
-        btn_txt = format_feature_template("ios_loader_btn", loader=l_lbl, stock=stock_tag)
-        markup.add(build_inline_button(btn_txt, callback_data=f"ios_plan_{loader_key}", feat_key=loader_key))
-    markup.add(build_inline_button(feat_plain_button_text("back"), callback_data="shop_back_platform", feat_key="back"))
-    title_txt = format_feature_template("plan_title_ios", ios=feat_text("ios"), purchase=feat_text("purchase"))
-    replace_ui_message(chat_id, title_txt, emoji_bindings=extra_bindings, reply_markup=markup, parse_mode="Markdown")
-
 def send_live_stock_and_prices(chat_id):
     extra_bindings = []
     lines = [f"{feat_text('live_stock')}\n", f"{feat_text('android')}"]
@@ -2790,24 +2688,6 @@ def send_live_stock_and_prices(chat_id):
         prefix = f"{df['emoji']} " if df.get("emoji") else ""
         lines.append(f"{prefix}{df['label']} - ₹{amount} ({status_txt})")
 
-    lines.append(f"\n{feat_text('ios')}")
-    ios_map = get_ios_loader_plans_map()
-    for loader_key, (loader_name, plans) in ios_map.items():
-        lf = ios_loader_feat(loader_key)
-        if lf.get("emoji") and lf.get("custom_emoji_id"):
-            extra_bindings.append((lf["emoji"], lf["custom_emoji_id"]))
-        l_pref = f"{lf['emoji']} " if lf.get("emoji") else ""
-        l_lbl = feat_label(loader_key) or loader_name
-        lines.append(f"{l_pref}{l_lbl}")
-        for _, duration, amount in plans:
-            df = dur_feat(duration)
-            if df.get("emoji") and df.get("custom_emoji_id"):
-                extra_bindings.append((df["emoji"], df["custom_emoji_id"]))
-            cnt = keys_collection.count_documents({"platform": "ios", "duration": duration, "status": "unused"})
-            status_txt = format_feature_template("stock_label", count=cnt) if cnt > 0 else feat_label("out_of_stock_label")
-            d_pref = f"{df['emoji']} " if df.get("emoji") else ""
-            lines.append(f"  {d_pref}{df['label']} - ₹{amount} ({status_txt})")
-
     replace_ui_message(chat_id, "\n".join(lines), emoji_bindings=extra_bindings, parse_mode="Markdown")
 
 # ============================================================
@@ -2815,17 +2695,14 @@ def send_live_stock_and_prices(chat_id):
 # ============================================================
 def start_plan_checkout(chat_id, user_obj, platform, duration, amount, platform_label=None):
     user_id = user_obj.id
-    plat = "ios" if "ios" in str(platform or "").lower() else "android"
-    plat_lbl = platform_label or (feat_label("ios") if plat == "ios" else feat_label("android")) or plat.capitalize()
+    plat = "android"
+    plat_lbl = platform_label or feat_label("android") or "Android"
     plan_display = dur_feat(duration)["label"]
 
     unused_cnt = keys_collection.count_documents({"platform": plat, "duration": duration, "status": "unused"})
     if unused_cnt <= 0:
         replace_ui_message(chat_id, f"Out Of Stock ({plat_lbl} • {plan_display})", parse_mode="Markdown")
-        if plat == "android":
-            send_android_plans_inline(chat_id)
-        else:
-            send_ios_loaders_inline(chat_id)
+        send_android_plans_inline(chat_id)
         return
 
     try:
@@ -3118,33 +2995,30 @@ def handle_platform_back(message):
 # ============================================================
 # INLINE STORE + SETUP CALLBACKS
 # ============================================================
-@bot.callback_query_handler(func=lambda call: call.data in ["shop_android", "shop_ios"])
+@bot.callback_query_handler(func=lambda call: call.data == "shop_android")
 def handle_store_platform_callback(call):
     user_id = call.from_user.id
     if is_blocked(user_id):
         toast_ok(call, "toast_blocked_user")
         return
     toast_ok(call, "toast_store_opened")
-    plat = "android" if call.data == "shop_android" else "ios"
-    user_states[user_id] = {"type": "purchase_plans", "platform": plat, "nav_stack": ["home", "purchase_platform", "purchase_plans"]}
-    if plat == "android":
-        send_android_plans_inline(call.message.chat.id)
-    else:
-        send_ios_loaders_inline(call.message.chat.id)
+    user_states[user_id] = {"type": "purchase_plans", "platform": "android", "nav_stack": ["home", "purchase_platform", "purchase_plans"]}
+    send_android_plans_inline(call.message.chat.id)
 
-@bot.callback_query_handler(func=lambda call: call.data in ["setup_android", "setup_ios"])
+
+@bot.callback_query_handler(func=lambda call: call.data == "setup_android")
 def handle_setup_platform_callback(call):
     if is_blocked(call.from_user.id):
         toast_ok(call, "toast_blocked_user")
         return
-    platform = "android" if call.data == "setup_android" else "ios"
-    target_link = get_setup_link(platform) or CHANNEL_LINK
-    title = feat_text("android") if platform == "android" else feat_text("ios")
+    target_link = get_setup_link("android") or CHANNEL_LINK
+    title = feat_text("android")
     toast_ok(call, "toast_setup_ready")
     markup = types.InlineKeyboardMarkup(row_width=1)
-    markup.add(build_inline_button(f"{feat_plain_button_text('setup')} - {feat_plain_button_text(platform)}", url=target_link, feat_key="setup", extra_feat_keys=[platform]))
+    markup.add(build_inline_button(f"{feat_plain_button_text('setup')} - {feat_plain_button_text('android')}", url=target_link, feat_key="setup", extra_feat_keys=["android"]))
     markup.add(build_inline_button(feat_plain_button_text("back"), callback_data="ui_back_home", feat_key="back"))
     replace_ui_message(call.message.chat.id, f"{title}\n{target_link}", reply_markup=markup, parse_mode="Markdown")
+
 
 # ============================================================
 # BROADCAST & GENERATE KEY
@@ -3157,10 +3031,7 @@ def broadcast_prompt(message):
 def send_generate_key_home(chat_id, anchor_msg_id=None):
     user_states[ADMIN_ID] = {"type": "gen_key_menu", "nav_stack": ["home", "gen_key_menu"]}
     markup = types.InlineKeyboardMarkup(row_width=2)
-    markup.add(
-        build_inline_button(feat_plain_button_text("android"), callback_data="genkey_plat_android", feat_key="android"),
-        build_inline_button(feat_plain_button_text("ios"), callback_data="genkey_plat_ios", feat_key="ios"),
-    )
+    markup.add(build_inline_button(feat_plain_button_text("android"), callback_data="genkey_plat_android", feat_key="android"))
     replace_ui_message(chat_id, feat_text("gen_key"), parse_mode="Markdown", reply_markup=markup)
 
 @bot.message_handler(func=lambda message: find_feature_key_by_button_text(message.text) == "gen_key")
@@ -3182,7 +3053,9 @@ def handle_generate_key_callback(call):
     if payload.startswith("plat_"):
         toast_ok(call, "toast_select_plan")
         plat = payload.replace("plat_", "", 1)
-        durs = get_android_durations() if plat == "android" else get_ios_durations()
+        if plat != "android":
+            return
+        durs = get_android_durations()
         markup = types.InlineKeyboardMarkup(row_width=2)
         for d in durs:
             df = dur_feat(d)
@@ -3201,7 +3074,7 @@ def handle_generate_key_callback(call):
     if payload.startswith("askcnt_"):
         toast_ok(call, "toast_enter_count")
         rest = payload.replace("askcnt_", "", 1)
-        plat = "android" if rest.startswith("android_") else "ios"
+        plat = "android"
         dur = rest[len(plat) + 1:].replace("_", " ")
         stock_cnt = keys_collection.count_documents({"platform": plat, "duration": dur, "status": "unused"})
         user_states[ADMIN_ID] = {"type": "waiting_gen_key_count", "platform": plat, "duration": dur}
@@ -3209,7 +3082,7 @@ def handle_generate_key_callback(call):
         return
     if payload.startswith("make_"):
         rest = payload.replace("make_", "", 1)
-        plat = "android" if rest.startswith("android_") else "ios"
+        plat = "android"
         tail = rest[len(plat) + 1:]
         last_us = tail.rfind("_")
         dur = tail[:last_us].replace("_", " ")
@@ -3305,22 +3178,19 @@ def send_plan_editor_home(chat_id, anchor_msg_id=None):
     user_states[ADMIN_ID] = {"type": "plan_editor"}
     pm = get_all_plans()
     lines = [f"{feat_text('plan_editor')}\n"]
-    for gk, title in [("android", feat_text("android")), ("win_ios", feat_text("win_ios")), ("aurix_ios", feat_text("aurix_ios"))]:
-        lines.append(f"{title}:")
-        for p in pm[gk]:
-            lines.append(f"  {p['duration']} — ₹{p['amount']}")
+    lines.append(f"{feat_text('android')}:")
+    for p in pm["android"]:
+        lines.append(f"  {p['duration']} — ₹{p['amount']}")
     markup = types.InlineKeyboardMarkup(row_width=1)
     markup.add(
         build_inline_button(feat_plain_button_text("android"), callback_data="planedit_group_android", feat_key="android"),
-        build_inline_button(feat_plain_button_text("win_ios"), callback_data="planedit_group_win_ios", feat_key="win_ios"),
-        build_inline_button(feat_plain_button_text("aurix_ios"), callback_data="planedit_group_aurix_ios", feat_key="aurix_ios"),
         types.InlineKeyboardButton("Reset Plans", callback_data="planedit_reset_all"),
     )
     replace_ui_message(chat_id, "\n".join(lines), parse_mode="Markdown", reply_markup=markup)
 
 def send_plan_group_panel(chat_id, group_key, anchor_msg_id=None):
     pm = get_all_plans()
-    if group_key not in pm:
+    if group_key != "android" or group_key not in pm:
         return
     user_states[ADMIN_ID] = {"type": "plan_editor", "group_key": group_key}
     markup = types.InlineKeyboardMarkup(row_width=1)
@@ -3369,20 +3239,20 @@ def handle_plan_editor_callback(call):
     if payload.startswith("item_"):
         toast_ok(call, "toast_plan_selected")
         rest = payload.replace("item_", "", 1)
-        gk = "win_ios" if rest.startswith("win_ios_") else ("aurix_ios" if rest.startswith("aurix_ios_") else rest.split("_")[0])
+        gk = "android"
         send_plan_item_panel(call.message.chat.id, gk, rest[len(gk) + 1:])
         return
     if payload.startswith("setprice_"):
         toast_ok(call, "toast_send_price")
         rest = payload.replace("setprice_", "", 1)
-        gk = "win_ios" if rest.startswith("win_ios_") else ("aurix_ios" if rest.startswith("aurix_ios_") else rest.split("_")[0])
+        gk = "android"
         user_states[ADMIN_ID] = {"type": "waiting_plan_new_price", "group_key": gk, "plan_id": rest[len(gk) + 1:]}
         replace_ui_message(call.message.chat.id, "₹", parse_mode="Markdown", reply_markup=get_back_reply_keyboard())
         return
     if payload.startswith("setdur_"):
         toast_ok(call, "toast_send_time")
         rest = payload.replace("setdur_", "", 1)
-        gk = "win_ios" if rest.startswith("win_ios_") else ("aurix_ios" if rest.startswith("aurix_ios_") else rest.split("_")[0])
+        gk = "android"
         user_states[ADMIN_ID] = {"type": "waiting_plan_new_duration", "group_key": gk, "plan_id": rest[len(gk) + 1:]}
         replace_ui_message(call.message.chat.id, "Time", parse_mode="Markdown", reply_markup=get_back_reply_keyboard())
 
@@ -3554,7 +3424,7 @@ def send_feature_editor_list(chat_id):
         markup.row(*row_btns)
     markup.add(types.InlineKeyboardButton("Reset All", callback_data="editfeat_reset_all"))
     lines = [f"{feat_text('feature_editor')}\n"]
-    for k in ["welcome_msg", "back", "purchase_header", "how_to_buy", "purchase", "order_cancel", "receipt_card", "android", "ios", "win_ios", "aurix_ios"]:
+    for k in ["welcome_msg", "back", "purchase_header", "how_to_buy", "purchase", "order_cancel", "receipt_card", "android"]:
         if k in feats:
             lines.append(f"• `{k}`: {feat_label(k)}")
     replace_ui_message(chat_id, "\n".join(lines), parse_mode="Markdown", reply_markup=markup)
@@ -3719,8 +3589,8 @@ def handle_admin_state_input(message):
     if action_type == "waiting_loader_action_platform":
         sub_action = state["sub_action"]
         plat_fkey = find_feature_key_by_button_text(text)
-        if plat_fkey in ["android", "ios"]:
-            durs = get_android_durations() if plat_fkey == "android" else get_ios_durations()
+        if plat_fkey == "android":
+            durs = get_android_durations()
             if sub_action == "upload_setup_link":
                 user_states[ADMIN_ID] = {"type": "waiting_setup_link_input", "platform": plat_fkey}
                 replace_ui_message(message.chat.id, feat_text("upload_link"), parse_mode="Markdown", reply_markup=get_back_reply_keyboard())
@@ -3757,7 +3627,7 @@ def handle_admin_state_input(message):
             replace_ui_message(message.chat.id, feat_text("del_single"), parse_mode="Markdown", reply_markup=get_back_reply_keyboard())
         elif del_act == "del_all":
             user_states[ADMIN_ID] = {"type": "waiting_delete_all_select_dur", "platform": platform}
-            durations = get_android_durations() if platform == "android" else get_ios_durations()
+            durations = get_android_durations()
             replace_ui_message(message.chat.id, feat_text("del_all"), parse_mode="Markdown", reply_markup=get_durations_reply_keyboard(durations))
         elif del_act == "del_platform":
             res = keys_collection.delete_many({"platform": platform})
@@ -3927,29 +3797,6 @@ def handle_main_reply_menu(message):
         replace_ui_message(message.chat.id, f"{feat_text('support')}\n@{OWNER_USERNAME}", reply_markup=get_support_reply_keyboard(), parse_mode="Markdown")
 
 # ============================================================
-# IOS PLANS CALLBACK
-# ============================================================
-@bot.callback_query_handler(func=lambda call: call.data.startswith("ios_plan_"))
-def handle_ios_plan_selection(call):
-    user_id = call.from_user.id
-    if is_blocked(user_id):
-        toast_ok(call, "toast_blocked_user")
-        return
-    loader_key = call.data.replace("ios_plan_", "")
-    ios_map = get_ios_loader_plans_map()
-    if loader_key not in ios_map:
-        return
-    loader_title, plans = ios_map[loader_key]
-    markup = types.InlineKeyboardMarkup(row_width=1)
-    for _, duration, amount in plans:
-        stock_count = keys_collection.count_documents({"platform": "ios", "duration": duration, "status": "unused"})
-        stock_tag = f"Stock: {stock_count}" if stock_count > 0 else "Out Of Stock"
-        btn_text = format_feature_template("plan_btn_ios", loader=loader_title, duration=duration, amount=amount, stock=stock_tag)
-        markup.add(build_inline_button(btn_text, callback_data=f"plan_ios_{loader_key}_{duration.replace(' ', '_')}_{amount}"))
-    markup.add(build_inline_button(feat_plain_button_text("back"), callback_data="shop_back_platform", feat_key="back"))
-    replace_ui_message(call.message.chat.id, loader_title, reply_markup=markup, parse_mode="Markdown")
-
-# ============================================================
 # HANDLE PLAN -> CREATE ORDER -> QR CARD + INLINE CANCEL -> POLLER
 # ============================================================
 @bot.callback_query_handler(func=lambda call: call.data.startswith("plan_"))
@@ -3967,13 +3814,10 @@ def handle_plan(call):
     platform = parts[1]
     amount = int(parts[-1])
 
-    if platform == "ios" and len(parts) >= 5 and parts[2] in ["win", "aurix"]:
-        lkey = f"{parts[2]}_ios"
-        duration = "_".join(parts[4:-1]).replace("_", " ")
-        platform_label = feat_label(lkey) or lkey.upper()
-    else:
-        duration = "_".join(parts[2:-1]).replace("_", " ")
-        platform_label = feat_label("android") or "Android"
+    if platform != "android":
+        return
+    duration = "_".join(parts[2:-1]).replace("_", " ")
+    platform_label = feat_label("android") or "Android"
 
     toast_ok(call, "toast_qr_ready")
     start_plan_checkout(
